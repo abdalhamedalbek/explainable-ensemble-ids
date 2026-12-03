@@ -23,8 +23,3 @@ The original Python notebook used the CIC-IDS2017 benchmark. It compared feature
 ## Code available for review
 
 This repository includes the static browser demo and [a weighted-vote example](code-excerpts/weighted_vote.py). The training notebook, original data, fitted research models, and manuscript are kept private.
-
-## Related publication
-
-**Explainable Ensemble Intrusion Detection for Smart Campus Networks** — Abdalhamid Albeik, Elif Yıldırım, and İsa Avcı. IMAEC 11 proceedings, pp. 36–46, published October 5, 2026. ISBN: 978-625-90699-3-7. [Read the proceedings](https://ubsder.org/wp-content/uploads/2026/10/11.IMAEC-CONGRESS-BOOK.pdf).
-
