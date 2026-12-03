@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore weighted model votes and signed TreeSHAP evidence for synthetic network flows.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app.css?v=1">
+  <script src="./app.js?v=1" defer></script>
+  <title>Smart Campus IDS · Flow Investigation</title>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the investigation</a>
+  <aside class="sidebar" aria-label="Flow controls">
+    <p class="eyebrow">Flow catalog</p>
+    <h2>Choose a case</h2>
+    <div id="cases" class="case-list" aria-label="Synthetic cases"></div>
+    <button id="start" class="action" type="button" disabled>Run analysis</button>
+    <a class="repo" href="https://github.com/abdalhamedalbek/explainable-ensemble-ids">Project on GitHub</a>
+  </aside>
+  <main id="workspace">
+    <header class="banner">
+      <div><p class="eyebrow">Abdalhamid Albeik</p><h1>Smart Campus IDS</h1><p>Explainable ensemble intrusion detection</p></div>
+      <span class="scope">Synthetic replay</span>
+    </header>
+    <p class="note">Three fictional flows. A separate synthetic-only ensemble computed these outputs offline. The browser replays its scores and explanations.</p>
+    <div id="failure" hidden><p role="alert">The synthetic examples could not be loaded.</p><button id="retry" type="button">Retry</button></div>
+    <section class="panel staging" id="staging" aria-labelledby="stage-title">
+      <p class="eyebrow" id="stage-title" role="status">Loading case catalog</p>
+      <h2>Ready to investigate</h2><p>Choose a case, then run its saved analysis.</p>
+    </section>
+    <div id="results" hidden>
+      <section class="summary" aria-label="Prediction summary">
+        <article><h2>Selected case</h2><strong id="case-title"></strong></article>
+        <article><h2>Predicted class</h2><strong id="prediction"></strong></article>
+        <article><h2>Weighted score</h2><strong id="score"></strong></article>
+      </section>
+      <nav class="tabs" aria-label="Investigation views">
+        <button id="explain-tab" type="button" aria-pressed="true">SHAP explanation</button>
+        <button id="votes-tab" type="button" aria-pressed="false">Model votes</button>
+      </nav>
+      <section class="panel detail" id="explanation" aria-labelledby="explanation-title">
+        <h2 id="explanation-title">What moved the score?</h2>
+        <p>Contributions to the predicted class in percentage points. Select a feature for details.</p>
+        <div class="legend"><span class="down">Lowers the score</span><span class="up">Raises the score</span></div>
+        <div id="features" class="features" aria-label="Feature contributions"></div>
+        <div class="explanation-detail" id="feature-detail" aria-live="polite"></div>
+        <dl id="total" class="total" aria-label="Score breakdown"></dl>
+      </section>
+      <section class="panel detail" id="votes" aria-labelledby="votes-title" hidden>
+        <h2 id="votes-title">How the models voted</h2>
+        <p>Weights are used to average class scores. Each model may prefer a different class.</p>
+        <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">Weight</th><th scope="col">Top class</th><th scope="col" id="score-heading"></th></tr></thead><tbody id="vote-rows"></tbody></table></div>
+      </section>
+    </div>
+    <p class="footnote">This demonstration uses fictional inputs. The scores and feature attributions do not establish operational performance or causation.</p>
+  </main>
+</body>
+</html>

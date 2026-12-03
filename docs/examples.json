@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "source": "synthetic_demo_only",
+  "cases": [
+    {
+      "id": "routine",
+      "title": "Routine activity",
+      "label": "Routine flow",
+      "score": 0.951092,
+      "baseline": 0.337595,
+      "evidence": [
+        {
+          "feature": "Forward packets",
+          "attribution": 0.20129
+        },
+        {
+          "feature": "Mean packet interval",
+          "attribution": 0.145531
+        },
+        {
+          "feature": "Mean packet length",
+          "attribution": 0.110781
+        },
+        {
+          "feature": "Flow duration",
+          "attribution": 0.079015
+        },
+        {
+          "feature": "Byte rate",
+          "attribution": 0.07688
+        }
+      ],
+      "votes": [
+        {
+          "model": "Extra Trees",
+          "weight": 0.4,
+          "label": "Routine flow",
+          "class_score": 0.882226
+        },
+        {
+          "model": "Random Forest",
+          "weight": 0.35,
+          "label": "Routine flow",
+          "class_score": 0.994862
+        },
+        {
+          "model": "Decision Tree",
+          "weight": 0.25,
+          "label": "Routine flow",
+          "class_score": 1
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "title": "Elevated volume",
+      "label": "Volume anomaly",
+      "score": 0.670771,
+      "baseline": 0.330877,
+      "evidence": [
+        {
+          "feature": "Mean packet length",
+          "attribution": 0.223683
+        },
+        {
+          "feature": "Forward packets",
+          "attribution": 0.164165
+        },
+        {
+          "feature": "Byte rate",
+          "attribution": -0.107965
+        },
+        {
+          "feature": "Flow duration",
+          "attribution": 0.048429
+        },
+        {
+          "feature": "Mean packet interval",
+          "attribution": 0.011583
+        }
+      ],
+      "votes": [
+        {
+          "model": "Extra Trees",
+          "weight": 0.4,
+          "label": "Volume anomaly",
+          "class_score": 0.453244
+        },
+        {
+          "model": "Random Forest",
+          "weight": 0.35,
+          "label": "Volume anomaly",
+          "class_score": 0.684211
+        },
+        {
+          "model": "Decision Tree",
+          "weight": 0.25,
+          "label": "Volume anomaly",
+          "class_score": 1
+        }
+      ]
+    },
+    {
+      "id": "burst",
+      "title": "Short burst",
+      "label": "Burst anomaly",
+      "score": 0.918189,
+      "baseline": 0.331527,
+      "evidence": [
+        {
+          "feature": "Mean packet length",
+          "attribution": 0.229495
+        },
+        {
+          "feature": "Flow duration",
+          "attribution": 0.151455
+        },
+        {
+          "feature": "Mean packet interval",
+          "attribution": 0.106535
+        },
+        {
+          "feature": "Forward packets",
+          "attribution": 0.073556
+        },
+        {
+          "feature": "Byte rate",
+          "attribution": 0.025621
+        }
+      ],
+      "votes": [
+        {
+          "model": "Extra Trees",
+          "weight": 0.4,
+          "label": "Burst anomaly",
+          "class_score": 0.806659
+        },
+        {
+          "model": "Random Forest",
+          "weight": 0.35,
+          "label": "Burst anomaly",
+          "class_score": 0.996867
+        },
+        {
+          "model": "Decision Tree",
+          "weight": 0.25,
+          "label": "Burst anomaly",
+          "class_score": 0.986486
+        }
+      ]
+    }
+  ]
+}
